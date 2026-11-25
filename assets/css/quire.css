@@ -643,6 +643,9 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   border: 1px solid var(--rule);
 }
 .actionbar .micro { margin: 0; }
+.actionbar-controls { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.actionbar-controls button { min-height: 44px; }
+.button-primary:disabled { cursor: wait; }
 .actionbar strong {
   font-family: var(--sans);
   font-size: 1.35rem;
@@ -720,10 +723,17 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
   .sheet[data-template="rule"] .sheet-kicker::after { margin-left: 0; }
   .sheet table { min-width: 360px; }
 }
-@media (max-width: 520px) {
+@media screen and (max-width: 520px) {
   .brand h1 { font-size: 1.7rem; }
   .top-actions { width: 100%; }
-  .top-actions .button-primary { display: none; }
+  .top-actions :is(#print, #download-pdf) { display: none; }
+  .sheet table { min-width: 0; table-layout: fixed; }
+  .sheet table :is(td, th) { padding-inline: 3px; overflow-wrap: anywhere; }
+  .sheet table :is(td, th).num { padding-inline: 3px; white-space: normal; }
+  .sheet table :is(td, th):nth-child(1) { width: 36%; }
+  .sheet table :is(td, th):nth-child(2) { width: 12%; }
+  .sheet table :is(td, th):nth-child(3) { width: 24%; }
+  .sheet table :is(td, th):nth-child(4) { width: 28%; }
   .segment { width: 100%; }
   .segment-option { flex: 1; }
   .segment-option span { min-width: 0; padding: 0 8px; }

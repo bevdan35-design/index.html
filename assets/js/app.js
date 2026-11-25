@@ -885,22 +885,44 @@
     else el('form-alert').focus();
   }
 
-  function onPrint() {
+  function prepareExport() {
     readForm();
     renderPreview();
     var blocking = state.lastWarnings.filter(function (warning) { return BLOCKING[warning.code]; });
     if (blocking.length) {
-      showAlert(Q.WARNING_TEXT[blocking[0].code] || 'Fix the highlighted value before printing.');
+      showAlert(Q.WARNING_TEXT[blocking[0].code] || 'Fix the highlighted value before exporting.');
       setView('edit');
       focusWarning(blocking[0]);
-      return;
+      return false;
     }
     hideAlert();
     var dialog = el('drafts-dialog');
     if (dialog.open) dialog.close();
+    return true;
+  }
+
+  function onPrint() {
+    if (!prepareExport()) return;
     var hasLines = state.invoice.items.some(Q.lineHasContent);
-    setStatus(hasLines ? 'Print dialog open. Choose Save as PDF.' : 'Printing an invoice with no line items.');
+    setStatus(hasLines ? 'Choose a printer or Save as PDF in your browser.' : 'Printing an invoice with no line items.');
     window.print();
+  }
+
+  async function onDownloadPdf() {
+    if (!prepareExport()) return;
+    var buttons = [el('download-pdf'), el('action-pdf')];
+    buttons.forEach(function (button) { button.disabled = true; button.textContent = 'Preparing PDF…'; });
+    try {
+      var invoice = state.invoice;
+      var name = (invoice.number.trim() || 'invoice').replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-').slice(0, 100) + '.pdf';
+      var blob = await window.QuirePdf.fromSheet(el('sheet'), invoice.paper, invoice.template);
+      downloadBlob(name, blob, 'application/pdf');
+      toast('PDF ready. Check your browser downloads.');
+    } catch (error) {
+      showAlert('The PDF could not be created. Try Print and choose Save as PDF, or try Download PDF again.');
+    } finally {
+      buttons.forEach(function (button) { button.disabled = false; button.textContent = 'Download PDF'; });
+    }
   }
 
   function savedLabel(iso) {
@@ -1506,6 +1528,8 @@
     el('new-invoice').addEventListener('click', newInvoice);
     el('print').addEventListener('click', onPrint);
     el('action-print').addEventListener('click', onPrint);
+    el('download-pdf').addEventListener('click', onDownloadPdf);
+    el('action-pdf').addEventListener('click', onDownloadPdf);
     el('open-drafts').addEventListener('click', openDrafts);
     el('drafts-close').addEventListener('click', function () { el('drafts-dialog').close(); });
     el('drafts-dialog').addEventListener('click', function (event) {
