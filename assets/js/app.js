@@ -169,6 +169,17 @@
     document.body.dataset.view = view === 'preview' ? 'preview' : 'edit';
     el('view-edit').setAttribute('aria-pressed', String(view !== 'preview'));
     el('view-preview').setAttribute('aria-pressed', String(view === 'preview'));
+    // On phones the switch is sticky. Start the chosen view at its top
+    // instead of mid-page, wherever the previous view was scrolled to.
+    if (!window.matchMedia('(max-width: 959px)').matches) return;
+    var bar = document.querySelector('.view-switch');
+    var first = bar && bar.nextElementSibling;
+    while (first && (!first.getClientRects().length || getComputedStyle(first).position === 'fixed')) {
+      first = first.nextElementSibling;
+    }
+    if (!first) return;
+    var target = first.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 14;
+    if (window.scrollY > target) window.scrollTo({ top: Math.max(0, target), behavior: 'instant' });
   }
 
   function buildCurrencyOptions() {
@@ -530,6 +541,13 @@
       var amount = document.createElement('td');
       amount.className = 'num';
       amount.textContent = format(entry.line.minor, invoice);
+      // Phones hide the Qty and Rate columns and show them here instead.
+      if (qty.textContent !== '\u2014' || rate.textContent !== '\u2014') {
+        var meta = document.createElement('span');
+        meta.className = 'line-meta';
+        meta.textContent = qty.textContent + ' \u00d7 ' + rate.textContent;
+        desc.append(meta);
+      }
       row.append(desc, qty, rate, amount);
       body.append(row);
     });
@@ -911,6 +929,9 @@
   async function onDownloadPdf() {
     if (!prepareExport()) return;
     var buttons = [el('download-pdf'), el('action-pdf')];
+    var labels = buttons.map(function (button) {
+      return Array.prototype.map.call(button.childNodes, function (node) { return node.cloneNode(true); });
+    });
     buttons.forEach(function (button) { button.disabled = true; button.textContent = 'Preparing PDF…'; });
     try {
       var invoice = state.invoice;
@@ -921,7 +942,10 @@
     } catch (error) {
       showAlert('The PDF could not be created. Try Print and choose Save as PDF, or try Download PDF again.');
     } finally {
-      buttons.forEach(function (button) { button.disabled = false; button.textContent = 'Download PDF'; });
+      buttons.forEach(function (button, index) {
+        button.disabled = false;
+        button.replaceChildren.apply(button, labels[index]);
+      });
     }
   }
 

@@ -54,7 +54,10 @@
     });
     var lines = Array.from(sheet.querySelectorAll('#sheet-lines tr:not(.sheet-empty)')).map(function (row) {
       return Array.from(row.cells).map(function (cell, index) {
-        return { text: cell.textContent, alignment: index ? 'right' : 'left' };
+        // Skip the phone-only quantity summary; Qty and Rate have their own columns.
+        var copy = cell.cloneNode(true);
+        copy.querySelectorAll('.line-meta').forEach(function (node) { node.remove(); });
+        return { text: copy.textContent, alignment: index ? 'right' : 'left' };
       });
     });
     if (!lines.length) lines.push([{ text: 'No line items', colSpan: 4, color: '#57545B' }, '', '', '']);
