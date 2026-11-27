@@ -1,0 +1,4 @@
+# The reminder job checks its own secret header (CRON_SECRET),
+# so it does not need a signed-in user's token.
+[functions.send-reminders]
+verify_jwt = false

@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0B0B0C">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/quire.css">
 </head>
@@ -43,7 +43,7 @@
       </div>
     </header>
 
-    <p class="lede">Compose a finished invoice, then print it or save a PDF from the browser dialog. Totals, logos, and drafts never leave this device.</p>
+    <p class="lede">Compose a finished invoice, then print it or save a PDF from the browser dialog. Totals, logos, and drafts stay on this device unless you sign in and save an invoice to your account.</p>
 
     <details id="pro-card" class="pro-card">
       <summary><span class="pro-title">Quire $32 &middot; Quire Pro $49</span> <span class="pro-price">One time, no monthly bill</span></summary>
@@ -84,6 +84,50 @@
       </div>
       <p id="pro-msg" class="pro-msg" role="status" hidden></p>
       <p class="hint">Your plan stays unlocked in this browser. Unlock again on each phone or computer you use.</p>
+    </details>
+
+    <details id="account-card" class="account-card" hidden>
+      <summary><span class="pro-title">Your account</span> <span id="acct-summary" class="pro-price">Save invoices online and send reminders</span></summary>
+      <div id="acct-out">
+        <p class="hint">Sign in with your email. There is no password. Invoices you save stay private to you.</p>
+        <div class="pro-unlock">
+          <label>Email
+            <input id="acct-email" type="email" inputmode="email" autocomplete="email" maxlength="254" spellcheck="false">
+          </label>
+          <button type="button" class="button-primary" id="acct-send">Send sign-in email</button>
+        </div>
+        <div class="pro-unlock" id="acct-code-row" hidden>
+          <label>Or type the code from the email
+            <input id="acct-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" spellcheck="false">
+          </label>
+          <button type="button" class="button-ghost" id="acct-verify">Sign in</button>
+        </div>
+      </div>
+      <div id="acct-in" hidden>
+        <p class="acct-who"><span id="acct-who"></span> <button type="button" class="button-ghost acct-small" id="acct-signout">Sign out</button></p>
+        <h3 class="acct-head">This invoice</h3>
+        <div class="acct-grid">
+          <label>Client email for reminders <span class="opt">Optional</span>
+            <input id="acct-client-email" type="email" inputmode="email" maxlength="254" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Payment link <span class="opt">Optional</span>
+            <input id="acct-paylink" type="url" inputmode="url" maxlength="500" autocomplete="off" spellcheck="false" placeholder="https://buy.stripe.com/...">
+          </label>
+          <label>Status
+            <select id="acct-status">
+              <option value="draft">Draft</option>
+              <option value="sent">Sent to client</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <label class="acct-check"><input id="acct-remind" type="checkbox" checked> Email the client a reminder when it is overdue</label>
+        </div>
+        <button type="button" class="button-primary pro-buy" id="acct-save">Save to my account</button>
+        <p class="hint">Reminders go out on weekdays while the status is Sent: up to 3 per invoice, at least 3 days apart. Mark it paid and they stop.</p>
+        <h3 class="acct-head">My saved invoices <button type="button" class="button-ghost acct-small" id="acct-refresh">Refresh</button></h3>
+        <ul id="acct-list" class="acct-list"></ul>
+      </div>
+      <p id="acct-msg" class="pro-msg" role="status" hidden></p>
     </details>
 
     <noscript>
@@ -458,5 +502,9 @@
 
   <script src="assets/js/pure.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/vendor/supabase.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/account-pure.js"></script>
+  <script src="assets/js/account.js"></script>
 </body>
 </html>

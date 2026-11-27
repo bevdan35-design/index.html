@@ -1,6 +1,6 @@
 # Quire
 
-Quire is a private invoice studio. You compose an invoice, watch it set itself as a printed sheet, and save a PDF from the browser’s print dialog. It is a static site: one `index.html` at the repository root, plus CSS, scripts, and graphics. GitHub Pages serves it as-is. There is no build step, no account, and no backend.
+Quire is a private invoice studio. You compose an invoice, watch it set itself as a printed sheet, and save a PDF from the browser’s print dialog. It is a static site: one `index.html` at the repository root, plus CSS, scripts, and graphics. GitHub Pages serves it as-is. There is no build step. An online account is optional: see [BACKEND-SETUP.md](BACKEND-SETUP.md). Without it, there is no account and no backend.
 
 Invoice details, logos, and drafts stay in this browser. The page does not send them anywhere.
 

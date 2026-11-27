@@ -940,3 +940,32 @@ body.is-paid .plan-badge { background: var(--gold); color: var(--obsidian); }
 @media print {
   .pro-card, .pro-teaser, .plan-badge { display: none !important; }
 }
+
+/* ---------- Online account (optional) ---------- */
+.account-card {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  background: var(--graphite);
+  border: 1px solid var(--steel);
+  border-left: 3px solid var(--titanium);
+}
+.account-card[hidden] { display: none; }
+.account-card summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 32px; }
+.account-card .pro-price { color: var(--ink-soft); }
+.acct-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; color: var(--ink-soft); }
+.acct-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 10px; font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--platinum); }
+.acct-grid { display: grid; gap: 12px; margin-bottom: 14px; }
+.acct-grid label { display: grid; gap: 6px; font-size: 0.92rem; color: var(--ink-soft); }
+.acct-grid input, .acct-grid select { min-height: 44px; font-size: 16px; }
+.acct-grid .acct-check { display: flex; align-items: center; gap: 10px; }
+.acct-grid .acct-check input { min-height: 0; width: 20px; height: 20px; accent-color: var(--gold); }
+.acct-small { min-height: 36px; padding: 4px 12px; font-size: 0.88rem; }
+.acct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.acct-item { padding: 12px; border: 1px solid var(--steel); background: var(--obsidian); }
+.acct-item-title { margin: 0; color: var(--platinum); font-weight: 600; overflow-wrap: anywhere; }
+.acct-item-meta { margin: 4px 0 10px; color: var(--ink-soft); font-size: 0.9rem; }
+.acct-item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.acct-empty { color: var(--ink-muted); font-size: 0.92rem; }
+@media print { .account-card { display: none !important; } }
+@media (min-width: 720px) { .acct-grid { grid-template-columns: 1fr 1fr; } .acct-grid .acct-check { grid-column: 1 / -1; } }
+.account-card .pro-unlock input { text-transform: none; }

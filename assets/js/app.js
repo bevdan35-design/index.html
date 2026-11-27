@@ -1591,6 +1591,30 @@
     else setStatus('Not saved yet');
   }
 
+  /* Hook for the optional online account (account.js). It can read the
+     invoice on screen and load a saved one back into the editor. */
+  window.QuireApp = {
+    current: function () {
+      readForm();
+      var invoice = cloneInvoice(state.invoice);
+      var shown = gate(invoice);
+      var totals = totalsFor(shown);
+      return { invoice: invoice, totalMinor: totals.totalMinor, totalText: format(totals.totalMinor, shown) };
+    },
+    load: function (data) {
+      var invoice = Q.normalizeInvoice(data);
+      if (!invoice) return false;
+      state.invoice = invoice;
+      state.noticeMode = null;
+      writeForm();
+      persist();
+      setView('edit');
+      setStatus('Opened from your account');
+      return true;
+    },
+    toast: function (message) { toast(message); }
+  };
+
   bind();
   boot();
 })();
