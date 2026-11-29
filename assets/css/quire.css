@@ -784,6 +784,26 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
   .line-amount .line-caption { font-size: 0.875rem; font-weight: 600; color: var(--ink-soft); }
 }
 
+/* Tablets: one centred 760px column shared by the editor, the sheet, and the
+   bottom bar, so switching views keeps everything in the same place. */
+@media screen and (min-width: 721px) and (max-width: 959px) {
+  .page { max-width: 808px; padding-inline: 24px; }
+  .actionbar { padding-inline: max(24px, calc((100vw - 760px) / 2)); }
+  .top-actions :is(#print, #download-pdf) { display: none; }
+  .editor { padding-inline: 24px; }
+
+  /* One row per line item under its description: qty, rate, amount, actions. */
+  .line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(7.5rem, max-content) auto;
+    align-items: end;
+  }
+  .line-amount { justify-items: end; text-align: right; padding-bottom: 12px; }
+  .line-amount .line-caption { justify-content: flex-end; }
+  .line-actions { padding-bottom: 2px; }
+
+  .preview-panel { padding: 16px; }
+}
+
 @media screen and (min-width: 360px) and (max-width: 720px) {
   /* Short pairs sit side by side; everything else keeps the full width. */
   .fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
