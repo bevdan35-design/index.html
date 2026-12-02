@@ -521,7 +521,7 @@
     host.hidden = false;
     var copy = document.createElement('p');
     if (mode === 'sample') {
-      copy.textContent = 'This is a sample for Northwind Atelier. It stays unsaved until you edit it.';
+      copy.textContent = 'This is a sample for BTS Consulting. It stays unsaved until you edit it.';
       var keep = document.createElement('button');
       keep.type = 'button';
       keep.className = 'button-primary';

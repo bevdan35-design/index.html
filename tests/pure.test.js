@@ -21,13 +21,13 @@ const sampleTotal = Quire.computeInvoice({
   discountValue: sample.discount.value,
   taxRate: sample.tax.rate
 });
-assert.equal(sampleTotal.subtotalMinor, 135000);
-assert.equal(sampleTotal.discountMinor, 13500);
-assert.equal(sampleTotal.netMinor, 121500);
-assert.equal(sampleTotal.taxMinor, 9720);
-assert.equal(sampleTotal.totalMinor, 131220);
+assert.equal(sampleTotal.subtotalMinor, 900000);
+assert.equal(sampleTotal.discountMinor, 90000);
+assert.equal(sampleTotal.netMinor, 810000);
+assert.equal(sampleTotal.taxMinor, 64800);
+assert.equal(sampleTotal.totalMinor, 874800);
 assert.deepEqual(sampleTotal.warnings, []);
-assert.equal(Quire.formatMoney(sampleTotal.totalMinor, USD), '$1,312.20');
+assert.equal(Quire.formatMoney(sampleTotal.totalMinor, USD), '$8,748.00');
 
 assert.equal(compute({ items: [{ qty: '0.1', rate: '0.2' }] }).lines[0].minor, 2);
 assert.equal(compute({ items: [{ qty: '1', rate: '1.005' }] }).lines[0].minor, 101);

@@ -584,10 +584,10 @@
       due: addDaysISO(issued, 14),
       po: 'PO-4481',
       from: {
-        name: 'Northwind Atelier',
-        address: 'Lisa Cho\n14 Kiln Lane\nHudson, NY 12534',
-        contact: 'lisa@northwind.example',
-        taxId: '12-3456789'
+        name: 'BTS Consulting',
+        address: 'Black Titanium Studios\n88 Foundry Row, Suite 300\nPittsburgh, PA 15222',
+        contact: 'billing@bts.example',
+        taxId: '87-1204563'
       },
       to: {
         name: 'Harper & Field',
@@ -595,15 +595,15 @@
         contact: 'ap@harperfield.example'
       },
       items: [
-        { id: createId(), description: 'Stoneware bowl set, 12 pieces, commissioned form', qty: '1', rate: '840' },
-        { id: createId(), description: 'Glaze tests and firing', qty: '6', rate: '75' },
-        { id: createId(), description: 'Crating and insured local delivery', qty: '1', rate: '60' }
+        { id: createId(), description: 'Operations assessment: two-week discovery, interviews, and findings report', qty: '1', rate: '4800' },
+        { id: createId(), description: 'Strategy workshop facilitation (hours)', qty: '12', rate: '225' },
+        { id: createId(), description: 'Process playbook and 90-day implementation roadmap', qty: '1', rate: '1500' }
       ],
       discount: { type: 'percent', value: '10' },
       tax: { label: 'Sales tax', rate: '8' },
-      notes: 'Glazes are lead-free and food safe. The set is packed to order and insured through delivery.',
+      notes: 'Engagement per the statement of work dated this month. Workshop hours are billed in half-hour increments.',
       payment: 'Transfer to Example Bank, account ending 4242.\nInclude the invoice number with your payment.',
-      footer: 'Thank you. We look forward to seeing these in the shop.',
+      footer: 'Thank you for the partnership. We look forward to the next phase.',
       origin: 'sample'
     });
   }

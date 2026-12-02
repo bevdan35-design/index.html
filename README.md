@@ -27,7 +27,7 @@ Invoice details, logos, and drafts stay in this browser. The page does not send 
 - A4 or US Letter page size for print
 - Logo upload, kept with the draft
 - Autosave to `localStorage`, a draft library, duplicate, and delete
-- A sample invoice (Northwind Atelier) so the sheet is never a blank first impression
+- A sample invoice (BTS Consulting) so the sheet is never a blank first impression
 - Download and restore a JSON backup, still on this device
 - A print layout that omits the editor. The browser tab title is the invoice number and client, which many browsers offer as the PDF filename
 
@@ -115,7 +115,7 @@ node tests/page.test.js
 
 Node checks cover line math (including `0.1 × 0.2` and half-up rounding), discount before tax, caps, negative and invalid numbers, yen with no decimals, invoice numbers, calendar dates, and rejection of SVG logos and unexpected backup shapes.
 
-Headless Chrome, including a Black Titanium pass at 1440px and 390px, loaded the page and checked the Northwind sample total (`$1,312.20`), all three templates, a blocked print when a quantity is negative, text that stays text when it contains a tag, an added line (`$1,409.40`), the 100% discount cap, the due-date warning, yen formatting, reload from `localStorage`, a fresh `INV-001`, a PNG logo on the sheet, a refused SVG, the drafts dialog, and a JSON restore (`€20.00`). Print to PDF produced one A4 page and one US Letter page with the invoice totals and without the editor. The page made no requests off the local server and reported no console exceptions. Desktop (1440) and a 390px-wide phone were both screenshotted.
+Headless Chrome, including a Black Titanium pass at 1440px and 390px, loaded the page and checked the sample total (originally `$1,312.20` for the earlier Northwind sample; the BTS Consulting sample totals `$8,748.00`), all three templates, a blocked print when a quantity is negative, text that stays text when it contains a tag, an added line (`$1,409.40`), the 100% discount cap, the due-date warning, yen formatting, reload from `localStorage`, a fresh `INV-001`, a PNG logo on the sheet, a refused SVG, the drafts dialog, and a JSON restore (`€20.00`). Print to PDF produced one A4 page and one US Letter page with the invoice totals and without the editor. The page made no requests off the local server and reported no console exceptions. Desktop (1440) and a 390px-wide phone were both screenshotted.
 
 Not exercised here: a person’s print dialog on macOS or Windows (including the background-graphics checkbox), Safari, Firefox, a real screen reader, a full 40-line invoice across multiple printed pages, private-browsing storage, or the storage-full path. The Pages workflow file was not changed.
 
