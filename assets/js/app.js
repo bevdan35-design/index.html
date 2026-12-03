@@ -6,33 +6,59 @@
 
   var Q = window.Quire;
 
-  /* ---------- Quire Pro (Black Titanium Studios) ----------
-     Paste your Gumroad product link between the quotes below.
-     PRO_CODE_HASH is a fingerprint of the unlock code, not the code. */
-  var GUMROAD_LINK = '';
-  var PRO_CODE_HASH = '47c9f13dd50fc25d79920880747f4fb490862a9e0ebcec86491c3fabb19fb876';
-  var PRO_KEY = 'quire.pro';
-  var FREE = { items: 3, drafts: 3 };
-  var pro = readPro();
+  /* ---------- Quire plans (Black Titanium Studios) ----------
+     Quire $32 and Quire Pro $49, each paid once.
+     Paste each Gumroad product link between its quotes below.
+     The *_CODE_HASH values are fingerprints of the unlock codes, not the codes. */
+  var GUMROAD_QUIRE_LINK = '';
+  var GUMROAD_PRO_LINK = '';
+  var QUIRE_CODE_HASH = '871dca975a1f67f3083fdee0f870d2b7c0d5eb6a01ef6cace66b3b7aa2e00b07';
+  var PRO_CODE_HASH = 'da6b946820f4d8e04c7575607dc8c83a6a668360f4990355d2170f8bb0b23d00';
+  /* The first ($12) Pro code still opens Quire Pro, so earlier buyers keep what they paid for. */
+  var LEGACY_PRO_CODE_HASH = '47c9f13dd50fc25d79920880747f4fb490862a9e0ebcec86491c3fabb19fb876';
+  var PLAN_KEY = 'quire.plan';
+  var LEGACY_PRO_KEY = 'quire.pro';
+  var PLANS = {
+    free: { rank: 0, label: 'Free', items: 3, drafts: 3, templates: { rule: true } },
+    quire: { rank: 1, label: 'Quire', items: 40, drafts: 30, templates: { rule: true, quiet: true } },
+    pro: { rank: 2, label: 'Pro', items: Q.LIMITS.items, drafts: Q.LIMITS.drafts, templates: { rule: true, quiet: true, stamp: true } }
+  };
+  var plan = readPlan();
+  var tier = PLANS[plan];
+  var paid = tier.rank >= 1;
+  var pro = tier.rank >= 2;
 
-  function readPro() {
-    try { return localStorage.getItem(PRO_KEY) === 'yes'; } catch (err) { return false; }
+  function readPlan() {
+    try {
+      var stored = localStorage.getItem(PLAN_KEY);
+      if (stored === 'pro' || stored === 'quire') return stored;
+      if (localStorage.getItem(LEGACY_PRO_KEY) === 'yes') return 'pro';
+    } catch (err) { /* storage blocked: free */ }
+    return 'free';
   }
-  function itemLimit() { return pro ? Q.LIMITS.items : FREE.items; }
-  function draftLimit() { return pro ? Q.LIMITS.drafts : FREE.drafts; }
+  function itemLimit() { return tier.items; }
+  function draftLimit() { return tier.drafts; }
+  function templateAllowed(name) { return !!tier.templates[name]; }
   function draftLimitText() {
-    return pro ? 'The limit is ' + Q.LIMITS.drafts + '.' : 'The free version keeps ' + FREE.drafts + '. Pro keeps ' + Q.LIMITS.drafts + '.';
+    if (pro) return 'This browser has run out of draft slots.';
+    if (paid) return 'Quire keeps ' + PLANS.quire.drafts + '. Quire Pro has no draft limit.';
+    return 'The free version keeps ' + PLANS.free.drafts + '. Quire keeps ' + PLANS.quire.drafts + '.';
   }
-  /* What the free version shows and prints: one template, no logo,
-     no discount or tax, and the first 3 lines. */
+  /* What each plan shows and prints.
+     Free: Ledger, first 3 lines, no discount, tax, logo, or signature.
+     Quire: Ledger or Plain, 40 lines, discount and tax, no logo or signature.
+     Pro: everything. */
   function gate(invoice) {
     if (pro) return invoice;
     var copy = cloneInvoice(invoice);
-    copy.template = 'rule';
+    if (!templateAllowed(copy.template)) copy.template = 'rule';
     copy.logo = '';
-    copy.discount = { type: 'none', value: '' };
-    copy.tax = { label: copy.tax.label, rate: '' };
-    copy.items = copy.items.slice(0, FREE.items);
+    copy.signature = null;
+    if (!paid) {
+      copy.discount = { type: 'none', value: '' };
+      copy.tax = { label: copy.tax.label, rate: '' };
+    }
+    copy.items = copy.items.slice(0, itemLimit());
     return copy;
   }
   var STORAGE_KEY = 'quire.v1';
@@ -240,7 +266,7 @@
   function readForm() {
     var inv = state.invoice;
     var template = document.querySelector('input[name="template"]:checked');
-    inv.template = pro && template && Q.TEMPLATES[template.value] ? template.value : 'rule';
+    inv.template = template && Q.TEMPLATES[template.value] && templateAllowed(template.value) ? template.value : 'rule';
     inv.paper = el('paper').value === 'letter' ? 'letter' : 'a4';
     inv.currency = Q.currencyByCode(el('currency').value) ? el('currency').value : 'USD';
     inv.customSymbol = el('custom-symbol').value;
@@ -401,6 +427,7 @@
     el('footer').value = inv.footer;
     writeLines(null);
     updateLogoUI();
+    drawSignaturePad();
     renderPreview();
   }
 
@@ -574,7 +601,10 @@
 
   function renderPreview() {
     var invoice = gate(state.invoice);
-    el('lines-limit').hidden = pro || state.invoice.items.length <= FREE.items;
+    el('lines-limit').hidden = pro || state.invoice.items.length <= itemLimit();
+    el('lines-limit').textContent = paid
+      ? 'Quire prints the first 40 lines. Quire Pro has no line limit.'
+      : 'The free version prints the first 3 lines. Quire prints up to 40.';
     var totals = totalsFor(invoice);
     state.lastWarnings = totals.warnings;
     document.body.dataset.paper = invoice.paper;
@@ -587,6 +617,10 @@
     el('discount-value-label').textContent = discountType === 'percent' ? 'Percent' : discountType === 'amount' ? 'Amount' : 'Value';
 
     placeLogo(el('sheet-logo'), invoice.logo);
+    var signature = Q.cleanSignature(invoice.signature);
+    el('sheet-sign').hidden = !signature;
+    if (signature) el('sheet-signature').src = signature;
+    else el('sheet-signature').removeAttribute('src');
     fill('sheet-from-name', invoice.from.name);
     fill('sheet-number', invoice.number);
     var seal = invoice.number.trim();
@@ -664,7 +698,7 @@
       var slot = row.querySelector('[data-slot="amount"]');
       var item = invoice.items[index];
       var line = totals.lines[index];
-      if (slot && !item) slot.textContent = 'Pro';
+      if (slot && !item) slot.textContent = paid ? 'Pro' : 'Quire';
       if (!slot || !item || !line) return;
       slot.textContent = Q.lineHasContent(item) ? format(line.minor, invoice) : '\u2014';
     });
@@ -790,7 +824,7 @@
     readForm();
     if (state.invoice.origin === 'sample') state.invoice.origin = 'user';
     if (state.invoice.items.length >= itemLimit()) {
-      toast(pro ? 'This invoice holds up to 40 lines.' : 'The free version holds 3 lines. Quire Pro holds up to 40.');
+      toast(pro ? 'This invoice holds up to ' + Q.LIMITS.items + ' lines.' : paid ? 'Quire holds 40 lines. Quire Pro has no line limit.' : 'The free version holds 3 lines. Quire holds up to 40.');
       return;
     }
     var item = Q.blankItem();
@@ -1069,7 +1103,7 @@
         if (!norm || !norm.drafts.length) throw new Error('empty');
         state.pendingImport = norm;
         var summary = 'This backup has ' + norm.drafts.length + (norm.drafts.length === 1 ? ' invoice' : ' invoices') + '. Replace the drafts on this device?';
-        if (norm.droppedDrafts) summary += ' Only the first 30 were kept.';
+        if (norm.droppedDrafts) summary += ' Only the first ' + Q.LIMITS.drafts + ' were kept.';
         el('import-summary').textContent = summary;
         el('import-confirm').hidden = false;
       } catch (err) {
@@ -1208,6 +1242,102 @@
     reader.readAsDataURL(file);
   }
 
+  /* ---------- Signature (Quire Pro) ---------- */
+  var pen = null;
+
+  function padContext() {
+    var pad = el('sign-pad');
+    return pad.getContext ? pad.getContext('2d') : null;
+  }
+
+  function drawSignaturePad() {
+    var pad = el('sign-pad');
+    var context = padContext();
+    var signature = Q.cleanSignature(state.invoice.signature);
+    el('sign-clear').hidden = !signature;
+    if (!context) return;
+    context.clearRect(0, 0, pad.width, pad.height);
+    if (!signature) return;
+    var image = new Image();
+    var forId = state.invoice.id;
+    image.onload = function () {
+      if (state.invoice.id !== forId || pen) return;
+      context.clearRect(0, 0, pad.width, pad.height);
+      context.drawImage(image, 0, 0, pad.width, pad.height);
+    };
+    image.src = signature;
+  }
+
+  function padPoint(event) {
+    var pad = el('sign-pad');
+    var box = pad.getBoundingClientRect();
+    return {
+      x: (event.clientX - box.left) * (pad.width / (box.width || 1)),
+      y: (event.clientY - box.top) * (pad.height / (box.height || 1))
+    };
+  }
+
+  function onPenDown(event) {
+    if (!pro) return;
+    var context = padContext();
+    if (!context) return;
+    event.preventDefault();
+    var pad = el('sign-pad');
+    if (pad.setPointerCapture) pad.setPointerCapture(event.pointerId);
+    pen = { id: event.pointerId, last: padPoint(event), drew: false };
+    context.lineWidth = 5;
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    context.strokeStyle = '#0B0B0C';
+    context.fillStyle = '#0B0B0C';
+    context.beginPath();
+    context.arc(pen.last.x, pen.last.y, 2.5, 0, Math.PI * 2);
+    context.fill();
+  }
+
+  function onPenMove(event) {
+    if (!pen || event.pointerId !== pen.id) return;
+    event.preventDefault();
+    var context = padContext();
+    var point = padPoint(event);
+    context.beginPath();
+    context.moveTo(pen.last.x, pen.last.y);
+    context.lineTo(point.x, point.y);
+    context.stroke();
+    pen.last = point;
+    pen.drew = true;
+  }
+
+  function onPenUp(event) {
+    if (!pen || event.pointerId !== pen.id) return;
+    pen = null;
+    var data = el('sign-pad').toDataURL('image/png');
+    var signature = Q.cleanSignature(data);
+    var error = el('sign-error');
+    if (!signature) {
+      error.hidden = false;
+      error.textContent = 'That signature is too detailed to store. Clear it and sign again.';
+      return;
+    }
+    error.hidden = true;
+    readForm();
+    state.invoice.signature = signature;
+    if (state.invoice.origin === 'sample') state.invoice.origin = 'user';
+    el('sign-clear').hidden = false;
+    renderPreview();
+    scheduleSave();
+  }
+
+  function clearSignature() {
+    readForm();
+    state.invoice.signature = null;
+    if (state.invoice.origin === 'sample') state.invoice.origin = 'user';
+    el('sign-error').hidden = true;
+    drawSignaturePad();
+    renderPreview();
+    scheduleSave();
+  }
+
   function removeLogo() {
     readForm();
     state.invoice.logo = null;
@@ -1281,41 +1411,53 @@
     var code = el('pro-code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!code) { setProMessage('Type the unlock code from your receipt.', 'error'); return; }
     if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) {
-      setProMessage('Open Quire from its web address to unlock Pro.', 'error');
+      setProMessage('Open Quire from its web address to unlock it.', 'error');
       return;
     }
     sha256Hex(code).then(function (hash) {
-      if (hash !== PRO_CODE_HASH) {
+      var next = hash === PRO_CODE_HASH || hash === LEGACY_PRO_CODE_HASH ? 'pro' : hash === QUIRE_CODE_HASH ? 'quire' : '';
+      if (!next) {
         setProMessage('That code did not work. Check it against your receipt and try again.', 'error');
         return;
       }
-      try { localStorage.setItem(PRO_KEY, 'yes'); } catch (err) {
-        setProMessage('This browser is not storing data, so Pro cannot stay unlocked here.', 'error');
+      if (PLANS[next].rank <= tier.rank) {
+        setProMessage('This browser already has ' + (pro ? 'Quire Pro' : 'Quire') + '.', 'saved');
+        return;
+      }
+      try { localStorage.setItem(PLAN_KEY, next); } catch (err) {
+        setProMessage('This browser is not storing data, so Quire cannot stay unlocked here.', 'error');
         return;
       }
       if (state.invoice && state.invoice.origin !== 'sample') saveNow();
-      setProMessage('Pro unlocked. Welcome!', 'saved');
+      setProMessage((next === 'pro' ? 'Quire Pro' : 'Quire') + ' unlocked. Welcome!', 'saved');
       window.setTimeout(function () { window.location.reload(); }, 700);
     }, function () {
       setProMessage('Could not check the code in this browser.', 'error');
     });
   }
 
-  function setupPro() {
-    document.body.classList.toggle('is-pro', pro);
-    el('plan-badge').textContent = pro ? 'Pro' : 'Free';
-    document.querySelectorAll('input[name="template"]').forEach(function (input) {
-      if (input.value !== 'rule') input.disabled = !pro;
-    });
-    var buy = el('pro-buy');
-    if (GUMROAD_LINK) {
-      buy.href = GUMROAD_LINK;
+  function setupBuy(id, link, soonText) {
+    var buy = el(id);
+    if (link) {
+      buy.href = link;
     } else {
       buy.removeAttribute('href');
-      buy.textContent = 'Pro coming soon';
+      buy.textContent = soonText;
       buy.classList.add('is-disabled');
       buy.setAttribute('aria-disabled', 'true');
     }
+  }
+
+  function setupPro() {
+    document.body.classList.toggle('is-paid', paid);
+    document.body.classList.toggle('is-pro', pro);
+    el('plan-badge').textContent = tier.label;
+    document.querySelectorAll('input[name="template"]').forEach(function (input) {
+      input.disabled = !templateAllowed(input.value);
+    });
+    setupBuy('quire-buy', GUMROAD_QUIRE_LINK, 'Quire coming soon');
+    setupBuy('pro-buy', GUMROAD_PRO_LINK, 'Quire Pro coming soon');
+    if (paid) el('quire-tier').hidden = true;
     el('pro-unlock').addEventListener('click', tryUnlock);
     el('pro-code').addEventListener('keydown', function (event) {
       if (event.key === 'Enter') { event.preventDefault(); tryUnlock(); }
@@ -1332,10 +1474,10 @@
     });
     document.querySelector('.segment').addEventListener('change', function (event) {
       if (event.target.name !== 'template') return;
-      if (!pro && event.target.value !== 'rule') {
+      if (!templateAllowed(event.target.value)) {
         event.target.checked = false;
         document.querySelector('input[name="template"][value="rule"]').checked = true;
-        toast('Gold Seal and Plain come with Quire Pro.');
+        toast(event.target.value === 'stamp' ? 'Gold Seal comes with Quire Pro.' : 'Plain comes with Quire.');
         return;
       }
       readForm();
@@ -1391,6 +1533,12 @@
       onLogoFile(file);
     });
     el('logo-remove').addEventListener('click', removeLogo);
+    el('sign-pad').addEventListener('pointerdown', onPenDown);
+    el('sign-pad').addEventListener('pointermove', onPenMove);
+    el('sign-pad').addEventListener('pointerup', onPenUp);
+    el('sign-pad').addEventListener('pointercancel', onPenUp);
+    el('sign-clear').addEventListener('click', clearSignature);
+    el('sheet-signature').addEventListener('error', function () { el('sheet-sign').hidden = true; });
     el('sheet-logo').addEventListener('error', function () { el('sheet-logo').hidden = true; });
     el('logo-preview').addEventListener('error', function () { el('logo-preview').hidden = true; });
     el('download-corrupt').addEventListener('click', downloadCorrupt);

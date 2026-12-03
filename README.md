@@ -13,7 +13,17 @@ Invoice details, logos, and drafts stay in this browser. The page does not send 
 - Built-in currencies use 0 or 2 decimal places. “Other symbol” is the same choice. A 3-decimal currency is a later addition.
 - Invoice numbers live in this browser. Starting a new invoice shows the next number, and the counter advances when that invoice is kept or you assign the next number. Gaps are normal if a draft is discarded.
 - “Print / PDF” opens the browser dialog. Quire does not generate a PDF file itself.
-- A draft holds up to 40 lines. This browser keeps up to 30 drafts.
+- Line and draft limits depend on the plan (below). Quire Pro stores up to 500 lines per invoice and 1,000 drafts, or until the browser runs out of room.
+
+## Plans
+
+Each plan is paid once and unlocked with a code from the receipt. The code stays unlocked in that browser.
+
+- **Free:** Ledger template, 3 lines, 3 drafts, and a "Made with Quire" line on the invoice.
+- **Quire, $32:** up to 40 line items, discount and tax, 30 drafts, the Plain template, and no "Made with Quire" line.
+- **Quire Pro, $49:** everything in Quire, plus your logo, the Gold Seal template, a drawn signature, unlimited items and drafts, and backup and restore.
+
+Gumroad links and code fingerprints live at the top of `assets/js/app.js`. The unlock codes themselves are never stored in this repository.
 - SVG uploads are refused. A logo must be a PNG, JPEG, WebP, or GIF, and it is resized on the device before it is stored.
 
 ## Features
@@ -26,6 +36,7 @@ Invoice details, logos, and drafts stay in this browser. The page does not send 
 - Three templates: Ledger, Gold Seal, and Plain
 - A4 or US Letter page size for print
 - Logo upload, kept with the draft
+- A signature pad (Quire Pro); the drawn signature prints above the closing line
 - Autosave to `localStorage`, a draft library, duplicate, and delete
 - A sample invoice (Northwind Atelier) so the sheet is never a blank first impression
 - Download and restore a JSON backup, still on this device

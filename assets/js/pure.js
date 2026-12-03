@@ -26,9 +26,10 @@
     prefix: 12,
     symbol: 8,
     taxLabel: 40,
-    items: 40,
-    drafts: 30,
+    items: 500,
+    drafts: 1000,
     logo: 380000,
+    signature: 200000,
     padMax: 8,
     seqMax: 999999,
     decimal: 16
@@ -78,6 +79,7 @@
 
   var DEFAULT_FOOTER = 'Thank you for your business.';
   var LOGO_RE = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
+  var SIGNATURE_RE = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
   var ID_RE = /^[A-Za-z0-9-]{8,80}$/;
 
   function currencyByCode(code) {
@@ -110,6 +112,14 @@
     var compact = value.replace(/\s/g, '');
     if (compact.length < 32 || compact.length > LIMITS.logo) return null;
     if (!LOGO_RE.test(compact)) return null;
+    return compact;
+  }
+
+  function cleanSignature(value) {
+    if (typeof value !== 'string') return null;
+    var compact = value.replace(/\s/g, '');
+    if (compact.length < 32 || compact.length > LIMITS.signature) return null;
+    if (!SIGNATURE_RE.test(compact)) return null;
     return compact;
   }
 
@@ -488,6 +498,7 @@
       payment: cleanText(raw.payment, LIMITS.payment),
       footer: cleanText(raw.footer, LIMITS.footer),
       logo: cleanLogo(raw.logo),
+      signature: cleanSignature(raw.signature),
       savedAt: typeof raw.savedAt === 'string' ? raw.savedAt.slice(0, 40) : null,
       origin: raw.origin === 'sample' ? 'sample' : 'user',
       truncated: truncated
@@ -520,7 +531,7 @@
     if (!invoice) return false;
     var from = invoice.from || {};
     var to = invoice.to || {};
-    var bits = [from.name, from.address, from.contact, from.taxId, to.name, to.address, to.contact, invoice.po, invoice.notes, invoice.payment, invoice.logo];
+    var bits = [from.name, from.address, from.contact, from.taxId, to.name, to.address, to.contact, invoice.po, invoice.notes, invoice.payment, invoice.logo, invoice.signature];
     for (var i = 0; i < bits.length; i += 1) {
       if (String(bits[i] || '').trim()) return true;
     }
@@ -621,6 +632,7 @@
     DEFAULT_FOOTER: DEFAULT_FOOTER,
     currencyByCode: currencyByCode,
     cleanLogo: cleanLogo,
+    cleanSignature: cleanSignature,
     cleanText: cleanText,
     createId: createId,
     parseDecimal: parseDecimal,

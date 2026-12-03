@@ -116,8 +116,16 @@ assert.equal(Quire.cleanLogo(png), png);
 assert.equal(Quire.cleanLogo('data:text/html;base64,AAAA'), null);
 
 const tooMany = [];
-for (let i = 0; i < 45; i += 1) tooMany.push({ description: 'Line ' + i, qty: '1', rate: '1' });
-assert.equal(Quire.normalizeInvoice({ items: tooMany }).items.length, 40);
+for (let i = 0; i < 505; i += 1) tooMany.push({ description: 'Line ' + i, qty: '1', rate: '1' });
+assert.equal(Quire.normalizeInvoice({ items: tooMany }).items.length, Quire.LIMITS.items);
+assert.equal(Quire.normalizeInvoice({ items: tooMany }).truncated, true);
+
+assert.equal(Quire.cleanSignature(png), png);
+assert.equal(Quire.cleanSignature('data:image/jpeg;base64,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'), null);
+assert.equal(Quire.cleanSignature('data:text/html;base64,AAAA'), null);
+assert.equal(Quire.normalizeInvoice({ signature: png }).signature, png);
+assert.equal(Quire.normalizeInvoice({ signature: 'javascript:alert(1)' }).signature, null);
+assert.equal(Quire.isMeaningful(Quire.normalizeInvoice({ signature: png })), true);
 
 const state = Quire.normalizeState({
   version: 1,

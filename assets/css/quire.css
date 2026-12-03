@@ -852,11 +852,84 @@ body.is-pro .plan-badge { background: var(--gold); color: var(--obsidian); }
 .pro-teaser { margin: 0 0 12px; color: var(--gold); font-size: 0.92rem; }
 body.is-pro .pro-card,
 body.is-pro .pro-teaser,
-body.is-pro .sheet-made { display: none !important; }
-body:not(.is-pro) section[data-pro] .fields,
-body:not(.is-pro) section[data-pro] .logo-row,
+body.is-paid .teaser-quire,
+body:not(.is-paid) .teaser-paid-only,
+body.is-paid .sheet-made { display: none !important; }
+body:not(.is-paid) section[data-tier="quire"] .fields,
+body:not(.is-pro) section[data-tier="pro"] .fields,
+body:not(.is-pro) section[data-tier="pro"] .logo-row,
+body:not(.is-pro) section[data-tier="pro"] .sign-row,
 body:not(.is-pro) .dialog-backup { display: none !important; }
 body:not(.is-pro) .segment-option:has(input:disabled) span { opacity: 0.45; }
+body.is-paid .plan-badge { background: var(--gold); color: var(--obsidian); }
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 14px 0 4px;
+}
+.plan-tier {
+  position: relative;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--steel);
+  border-radius: 10px;
+}
+.plan-tier-best { border-color: var(--gold); }
+.plan-flag {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  margin: 0;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--obsidian);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.plan-name { margin: 0; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.plan-tier-best .plan-name { color: var(--gold); }
+.plan-cost { margin: 4px 0 0; color: var(--ink-soft); }
+.plan-amount { font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--ink); margin-right: 4px; }
+.plan-tier-best .plan-amount { color: var(--gold); }
+.plan-plus { margin: 10px 0 0; color: var(--gold); font-weight: 600; }
+.plan-tier .pro-list { margin: 8px 0 14px; }
+.plan-tagline { margin: 12px 0 0; font-family: var(--serif); font-size: 1.3rem; color: var(--gold); text-align: center; }
+.sign-row { display: grid; gap: 10px; }
+.sign-pad {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  background: var(--sheet);
+  border: 1px solid var(--steel);
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.sign-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sheet-sign {
+  width: 220px;
+  max-width: 60%;
+  margin: 30px 0 0 auto;
+  break-inside: avoid;
+}
+.sheet-signature {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.sheet-sign .micro {
+  margin: 4px 0 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--sheet-ink);
+}
 .sheet-made {
   margin: 22px 0 0;
   text-align: center;

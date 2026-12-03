@@ -46,16 +46,36 @@
     <p class="lede">Compose a finished invoice, then print it or save a PDF from the browser dialog. Totals, logos, and drafts never leave this device.</p>
 
     <details id="pro-card" class="pro-card">
-      <summary><span class="pro-title">Quire Pro</span> <span class="pro-price">$12, pay once</span></summary>
-      <ul class="pro-list">
-        <li>Up to 40 lines, plus discount and tax</li>
-        <li>Your logo on every invoice</li>
-        <li>Gold Seal and Plain templates</li>
-        <li>Keep 30 drafts instead of 3</li>
-        <li>Backup and restore</li>
-        <li>No &ldquo;Made with Quire&rdquo; line on the invoice</li>
-      </ul>
-      <a id="pro-buy" class="button-primary pro-buy" href="#" target="_blank" rel="noopener">Get Pro</a>
+      <summary><span class="pro-title">Quire $32 &middot; Quire Pro $49</span> <span class="pro-price">One time, no monthly bill</span></summary>
+      <div class="plan-grid">
+        <div class="plan-tier" id="quire-tier">
+          <p class="plan-name">Quire</p>
+          <p class="plan-cost"><span class="plan-amount">$32</span> one time</p>
+          <ul class="pro-list">
+            <li>Up to 40 line items</li>
+            <li>Discount and tax</li>
+            <li>Save 30 drafts</li>
+            <li>Clean Plain template</li>
+            <li>No &ldquo;Made with Quire&rdquo; line</li>
+          </ul>
+          <a id="quire-buy" class="button-ghost pro-buy" href="#" target="_blank" rel="noopener">Get Quire</a>
+        </div>
+        <div class="plan-tier plan-tier-best">
+          <p class="plan-flag">Best value</p>
+          <p class="plan-name">Quire Pro</p>
+          <p class="plan-cost"><span class="plan-amount">$49</span> one time</p>
+          <p class="plan-plus">Everything in Quire, plus:</p>
+          <ul class="pro-list">
+            <li>Your logo on every invoice</li>
+            <li>Ledger + Gold Seal templates</li>
+            <li>Draw your signature</li>
+            <li>Unlimited items and drafts</li>
+            <li>Backup and restore</li>
+          </ul>
+          <a id="pro-buy" class="button-primary pro-buy" href="#" target="_blank" rel="noopener">Get Quire Pro</a>
+        </div>
+      </div>
+      <p class="plan-tagline">One code. Forever.</p>
       <div class="pro-unlock">
         <label>Already bought it? Type your unlock code
           <input id="pro-code" type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BTS-XXXX-XXXX">
@@ -63,7 +83,7 @@
         <button type="button" class="button-ghost" id="pro-unlock">Unlock</button>
       </div>
       <p id="pro-msg" class="pro-msg" role="status" hidden></p>
-      <p class="hint">Pro stays unlocked in this browser. Unlock again on each phone or computer you use.</p>
+      <p class="hint">Your plan stays unlocked in this browser. Unlock again on each phone or computer you use.</p>
     </details>
 
     <noscript>
@@ -109,7 +129,8 @@
           </select>
         </label>
       </div>
-      <p class="pro-teaser">Gold Seal and Plain come with Quire Pro.</p>
+      <p class="pro-teaser teaser-quire">Plain comes with Quire. Gold Seal comes with Quire Pro.</p>
+      <p class="pro-teaser teaser-pro teaser-paid-only">Gold Seal comes with Quire Pro.</p>
       <p id="template-blurb" class="blurb">Serif wordmark, hairline rules, and a double-rule total.</p>
       <p id="print-hint" class="hint" hidden>Gold Seal prints on the same light sheet, with a gold ring around the number.</p>
     </div>
@@ -217,14 +238,14 @@
           <p class="section-note">Quantity times rate, rounded in the invoice currency. Use a decimal point, as in 1.5 or 75.00. Blank lines stay off the sheet.</p>
           <div id="line-items"></div>
           <p id="lines-empty" class="hint" hidden>No line items yet.</p>
-          <p id="lines-limit" class="field-warning" hidden>The free version prints the first 3 lines. Quire Pro prints up to 40.</p>
+          <p id="lines-limit" class="field-warning" hidden>The free version prints the first 3 lines. Quire prints up to 40.</p>
           <button type="button" class="button-ghost add-line" id="add-line">Add a line</button>
         </section>
 
-        <section aria-labelledby="adjust-title" data-pro>
+        <section aria-labelledby="adjust-title" data-tier="quire">
           <h3 id="adjust-title">Discount and tax</h3>
           <p class="section-note">Discount comes off the subtotal. Tax is calculated on what remains.</p>
-          <p class="pro-teaser">Discount and tax come with Quire Pro.</p>
+          <p class="pro-teaser teaser-quire">Discount and tax come with Quire.</p>
           <div class="fields">
             <label>Discount
               <select id="discount-type" name="discount-type">
@@ -262,9 +283,9 @@
           </div>
         </section>
 
-        <section aria-labelledby="logo-title" data-pro>
+        <section aria-labelledby="logo-title" data-tier="pro">
           <h3 id="logo-title">Logo</h3>
-          <p class="pro-teaser">Your logo on every invoice comes with Quire Pro.</p>
+          <p class="pro-teaser teaser-pro">Your logo on every invoice comes with Quire Pro.</p>
           <p class="section-note">PNG, JPEG, WebP, or GIF. It is resized on this device and stored with the draft. SVG files are refused.</p>
           <div class="logo-row">
             <img id="logo-preview" class="logo-preview" alt="" hidden>
@@ -275,6 +296,19 @@
               </label>
               <button type="button" class="button-ghost" id="logo-remove" hidden>Remove logo</button>
               <p id="logo-error" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="sign-title" data-tier="pro">
+          <h3 id="sign-title">Signature</h3>
+          <p class="pro-teaser teaser-pro">Drawing your signature comes with Quire Pro.</p>
+          <p class="section-note">Sign with your finger or mouse. It prints above the closing line and stays with this draft.</p>
+          <div class="sign-row">
+            <canvas id="sign-pad" class="sign-pad" width="900" height="300" role="img" aria-label="Signature pad. Draw your signature here."></canvas>
+            <div class="sign-actions">
+              <button type="button" class="button-ghost" id="sign-clear" hidden>Clear signature</button>
+              <p id="sign-error" class="field-error" role="alert" hidden></p>
             </div>
           </div>
         </section>
@@ -373,6 +407,10 @@
                 </dl>
               </div>
             </div>
+            <div id="sheet-sign" class="sheet-sign" hidden>
+              <img id="sheet-signature" class="sheet-signature" alt="Signature">
+              <p class="micro">Signature</p>
+            </div>
             <footer class="sheet-foot" id="sheet-foot">
               <p id="sheet-footer"></p>
             </footer>
@@ -398,7 +436,7 @@
       <p class="hint">Saved in this browser only. A backup file is how you move them, and it contains client names, amounts, and logos.</p>
       <div id="drafts-list"></div>
       <p id="drafts-empty" class="hint" hidden>No saved drafts yet. An invoice is kept after you edit it.</p>
-      <p class="pro-teaser">Backup and restore come with Quire Pro. The free version keeps 3 drafts.</p>
+      <p class="pro-teaser teaser-pro">Backup and restore come with Quire Pro. The free version keeps 3 drafts, Quire keeps 30.</p>
       <div class="dialog-backup">
         <button type="button" class="button-ghost" id="backup-download">Download backup</button>
         <label class="file-button">
