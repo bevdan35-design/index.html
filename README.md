@@ -21,7 +21,7 @@ Each plan is paid once and unlocked with a code from the receipt. The code stays
 
 - **Free:** Ledger template, 3 lines, 3 drafts, and a "Made with Quire" line on the invoice.
 - **Quire, $32:** up to 40 line items, discount and tax, 30 drafts, the Plain template, and no "Made with Quire" line.
-- **Quire Pro, $49:** everything in Quire, plus your logo, the Gold Seal template, a drawn signature, unlimited items and drafts, and backup and restore.
+- **Quire Pro, $49:** everything in Quire, plus your logo, the Gold Seal template, a drawn signature, up to 500 line items and 1,000 drafts, and backup and restore.
 
 Gumroad links and code fingerprints live at the top of `assets/js/app.js`. The unlock codes themselves are never stored in this repository.
 - SVG uploads are refused. A logo must be a PNG, JPEG, WebP, or GIF, and it is resized on the device before it is stored.

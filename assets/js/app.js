@@ -41,7 +41,7 @@
   function templateAllowed(name) { return !!tier.templates[name]; }
   function draftLimitText() {
     if (pro) return 'This browser has run out of draft slots.';
-    if (paid) return 'Quire keeps ' + PLANS.quire.drafts + '. Quire Pro has no draft limit.';
+    if (paid) return 'Quire keeps ' + PLANS.quire.drafts + '. Quire Pro keeps up to ' + PLANS.pro.drafts.toLocaleString('en-US') + '.';
     return 'The free version keeps ' + PLANS.free.drafts + '. Quire keeps ' + PLANS.quire.drafts + '.';
   }
   /* What each plan shows and prints.
@@ -603,7 +603,7 @@
     var invoice = gate(state.invoice);
     el('lines-limit').hidden = pro || state.invoice.items.length <= itemLimit();
     el('lines-limit').textContent = paid
-      ? 'Quire prints the first 40 lines. Quire Pro has no line limit.'
+      ? 'Quire prints the first 40 lines. Quire Pro holds up to ' + Q.LIMITS.items + '.'
       : 'The free version prints the first 3 lines. Quire prints up to 40.';
     var totals = totalsFor(invoice);
     state.lastWarnings = totals.warnings;
@@ -824,7 +824,7 @@
     readForm();
     if (state.invoice.origin === 'sample') state.invoice.origin = 'user';
     if (state.invoice.items.length >= itemLimit()) {
-      toast(pro ? 'This invoice holds up to ' + Q.LIMITS.items + ' lines.' : paid ? 'Quire holds 40 lines. Quire Pro has no line limit.' : 'The free version holds 3 lines. Quire holds up to 40.');
+      toast(pro ? 'This invoice holds up to ' + Q.LIMITS.items + ' lines.' : paid ? 'Quire holds 40 lines. Quire Pro holds up to ' + Q.LIMITS.items + '.' : 'The free version holds 3 lines. Quire holds up to 40.');
       return;
     }
     var item = Q.blankItem();
