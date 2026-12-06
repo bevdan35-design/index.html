@@ -934,7 +934,7 @@
     });
     buttons.forEach(function (button) { button.disabled = true; button.textContent = 'Preparing PDF…'; });
     try {
-      var invoice = state.invoice;
+      var invoice = gate(state.invoice);
       var name = (invoice.number.trim() || 'invoice').replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-').slice(0, 100) + '.pdf';
       var blob = await window.QuirePdf.fromSheet(el('sheet'), invoice.paper, invoice.template);
       downloadBlob(name, blob, 'application/pdf');

@@ -88,6 +88,20 @@
       var value = text(part[0]);
       if (value) content.push({ stack: (part[1] ? [{ text: part[1], style: 'label' }] : []).concat({ text: value }), margin: [0, 0, 0, 10] });
     });
+    // The drawn signature (Quire Pro) and the free plan's "Made with Quire" line
+    // follow whatever the sheet shows, so the PDF never unlocks more than the plan.
+    var sign = get('#sheet-sign');
+    var signature = get('#sheet-signature');
+    if (sign && !sign.hidden && signature && /^data:image\/(?:png|jpeg);base64,/i.test(signature.getAttribute('src') || '')) {
+      content.push({ unbreakable: true, stack: [
+        { image: signature.getAttribute('src'), fit: [180, 60] },
+        { text: 'Signature', style: 'label', margin: [0, 4, 0, 0] }
+      ], margin: [0, 4, 0, 12] });
+    }
+    var made = get('#sheet-made');
+    if (made && !made.hidden && window.getComputedStyle(made).display !== 'none') {
+      content.push({ text: made.textContent.trim(), fontSize: 7.5, color: '#57545B', alignment: 'center', margin: [0, 10, 0, 0] });
+    }
     return {
       pageSize: paper === 'letter' ? 'LETTER' : 'A4', pageMargins: [41, 41, 41, 41],
       info: { title: 'Invoice' + (number ? ' ' + number : ''), creator: 'Quire' },
