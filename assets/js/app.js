@@ -10,7 +10,7 @@
      Quire $32 and Quire Pro $49, each paid once.
      Paste each Gumroad product link between its quotes below.
      The *_CODE_HASH values are fingerprints of the unlock codes, not the codes. */
-  var GUMROAD_QUIRE_LINK = '';
+  var GUMROAD_QUIRE_LINK = 'https://titaniumstudio3.gumroad.com/l/xpcibz';
   var GUMROAD_PRO_LINK = 'https://titaniumstudio3.gumroad.com/l/hgpbh';
   var QUIRE_CODE_HASH = '871dca975a1f67f3083fdee0f870d2b7c0d5eb6a01ef6cace66b3b7aa2e00b07';
   var PRO_CODE_HASH = 'da6b946820f4d8e04c7575607dc8c83a6a668360f4990355d2170f8bb0b23d00';
