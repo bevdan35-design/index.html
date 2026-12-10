@@ -6,6 +6,6 @@
    The anon key is meant to be public. The database rules only let each
    signed-in person see their own invoices. Never paste the service_role key here. */
 window.QUIRE_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://xsehoxmmwjraygtlldeh.supabase.co',
+  supabaseAnonKey: 'sb_publishable_Q5v9Vf6MMw61MwtdlUUs3g_RzqgiTV9'
 };
