@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BillShield — Private bill tracker</title>
+  <meta name="description" content="BillShield tracks your bills and flags overdue, due-soon, and duplicate charges. Everything stays in this browser.">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/billshield.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>BillShield</h1>
+      <p>Track bills and catch late or duplicate charges. Data stays in this browser.</p>
+    </header>
+
+    <form id="bill-form" autocomplete="off">
+      <label>Payee <input id="payee" required maxlength="80"></label>
+      <label>Amount <input id="amount" type="number" min="0.01" step="0.01" required></label>
+      <label>Due date <input id="due" type="date" required></label>
+      <button type="submit">Add bill</button>
+    </form>
+
+    <section aria-live="polite">
+      <p id="summary"></p>
+      <ul id="list"></ul>
+    </section>
+    <footer>
+      <h2>About GitHub Copilot</h2>
+      <p>GitHub Copilot is an AI coding assistant built into GitHub that acts as a real-time pair programmer: autocompleting code, answering questions about your repository, and generating starter files from a text prompt.</p>
+    </footer>
+  </main>
+  <script src="assets/js/billshield.js"></script>
+</body>
+</html>

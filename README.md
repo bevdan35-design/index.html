@@ -42,6 +42,14 @@ Gumroad links and code fingerprints live at the top of `assets/js/app.js`. The u
 - Download and restore a JSON backup, still on this device
 - A print layout that omits the editor. The browser tab title is the invoice number and client, which many browsers offer as the PDF filename
 
+## BillShield
+
+`billshield.html` is a separate private bill tracker. It flags overdue, due-soon, and possible duplicate bills, and keeps everything in this browser.
+
+## About GitHub Copilot
+
+GitHub Copilot is an AI coding assistant built into GitHub that acts as a real-time pair programmer: autocompleting code, answering questions about your repository, and generating starter files from a text prompt.
+
 ## Visual system
 
 The system is Black Titanium. The studio is a dark metal desk. The invoice is the only light object on it, so the preview matches the printed page.
