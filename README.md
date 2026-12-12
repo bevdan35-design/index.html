@@ -12,7 +12,7 @@ Invoice details, logos, and drafts stay in this browser. The page does not send 
 - Quantities and rates use a decimal point (`1.5`, `75.00`). Commas are treated as thousands separators.
 - Built-in currencies use 0 or 2 decimal places. “Other symbol” is the same choice. A 3-decimal currency is a later addition.
 - Invoice numbers live in this browser. Starting a new invoice shows the next number, and the counter advances when that invoice is kept or you assign the next number. Gaps are normal if a draft is discarded.
-- “Print / PDF” opens the browser dialog. Quire does not generate a PDF file itself.
+- “Download PDF” generates a clean invoice PDF on the device. “Print” opens the browser dialog and preserves the exact preview template.
 - Line and draft limits depend on the plan (below). Quire Pro stores up to 500 lines per invoice and 1,000 drafts, or until the browser runs out of room.
 
 ## Plans
@@ -41,6 +41,7 @@ Gumroad links and code fingerprints live at the top of `assets/js/app.js`. The u
 - A sample invoice (Northwind Atelier) so the sheet is never a blank first impression
 - Download and restore a JSON backup, still on this device
 - A print layout that omits the editor. The browser tab title is the invoice number and client, which many browsers offer as the PDF filename
+- A direct PDF download with the preview’s amounts, visible invoice details, and selected A4/US Letter size. Its typography differs from the browser print layout
 
 ## Visual system
 
@@ -109,6 +110,7 @@ node tests/page.test.js
 - Text is written with `textContent`. A logo has to be a `data:image/(png|jpeg|webp|gif)` URL under 380 KB after resizing.
 - The page sets a Content Security Policy that allows scripts, styles, and fonts only from itself, images only from itself or `data:`, and no network connections.
 - Nothing in the scripts calls `fetch` or sends the invoice anywhere.
+- The direct PDF engine loads from `assets/vendor/` only when requested. It uses pdfmake 0.2.20 and embedded DejaVu Sans fonts. Their licenses are included alongside the assets.
 
 ## Layout
 
