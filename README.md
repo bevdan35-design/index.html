@@ -2,7 +2,7 @@
 
 Quire is a private invoice studio. You compose an invoice, watch it set itself as a printed sheet, and save a PDF from the browser’s print dialog. It is a static site: one `index.html` at the repository root, plus CSS, scripts, and graphics. GitHub Pages serves it as-is. There is no build step, no account, and no backend.
 
-Invoice details, logos, and drafts stay in this browser. The page does not send them anywhere.
+Invoice details, logos, and drafts stay in this browser. The page does not send them anywhere. The optional AI helpers are off until you turn them on in Studio Settings: on-device AI downloads a small model once from Hugging Face and runs in the browser, and own-key AI (Quire Pro) sends only the text you ask about to the AI service you choose, with your own key.
 
 ## Assumptions
 
@@ -41,6 +41,18 @@ Gumroad links and code fingerprints live at the top of `assets/js/app.js`. The u
 - A sample invoice (Northwind Atelier) so the sheet is never a blank first impression
 - Download and restore a JSON backup, still on this device
 - A print layout that omits the editor. The browser tab title is the invoice number and client, which many browsers offer as the PDF filename
+
+## Studio tools
+
+A panel under the template bar, kept in `quire.studio.v1` in this browser:
+
+- **Write from notes:** type "Bill Acme Corp $150/hr for 12 hours of brand design plus $200 asset licensing, net 15" and Quire fills the client, lines, tax, discount, currency and due date. Built-in rules read it; an AI helper reads it instead when one is on.
+- **Clients:** an address book that fills Bill to with one tap.
+- **Repeat:** save an invoice as a weekly, monthly, quarterly or yearly pattern. When it comes due, Make it now starts a fresh invoice with today's date and the same terms. Nothing is sent.
+- **Payment links:** PayPal.me, Cash App, Venmo, Zelle and one other https link go into Payment instructions; the first link can print as a QR code (`assets/js/vendor/qrcode.js`, MIT).
+- **Terms & reminders:** payment terms, a reminder email that matches how late the invoice is, and cleaner line descriptions.
+
+`assets/js/studio-ai.js` is shared with the studio hub and Enforcement Mode. It offers built-in rules, free on-device AI (Transformers.js, WebGPU or WebAssembly) and own-key Claude, OpenAI or Gemini. The page's Content Security Policy only allows connections to those AI services.
 
 ## BillShield
 

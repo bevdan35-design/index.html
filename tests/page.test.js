@@ -14,7 +14,9 @@ assert.equal(html.includes('<form id="editor"'), true);
 assert.equal(html.includes('assets/css/quire.css'), true);
 assert.equal(html.includes('assets/js/pure.js'), true);
 assert.equal(html.includes('assets/js/app.js'), true);
-assert.equal(html.includes("connect-src 'none'"), true);
+/* The page may only connect to the AI services the user turns on in Studio Settings. */
+const connect = /connect-src ([^;"]+)/.exec(html)[1].trim().split(/\s+/).sort();
+assert.deepEqual(connect, ['https://*.hf.co', 'https://*.huggingface.co', 'https://api.anthropic.com', 'https://api.openai.com', 'https://cdn.jsdelivr.net', 'https://generativelanguage.googleapis.com', 'https://huggingface.co']);
 assert.equal(/<script(?![^>]*\bsrc=)/.test(html), false);
 assert.equal(/\son[a-z]+=/i.test(html), false);
 assert.equal(html.includes('innerHTML'), false);

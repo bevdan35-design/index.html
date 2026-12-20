@@ -1,0 +1,37 @@
+/* Quire studio tools and the payment QR code. */
+.studio-tools { margin: 0 0 18px; }
+.studio-tools-card { border: 1px solid var(--steel); border-radius: 14px; background: var(--graphite); }
+.studio-tools-card > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 14px 18px; }
+.studio-tools-card > summary::-webkit-details-marker { display: none; }
+.studio-tools-card > summary::after { content: "+"; margin-left: auto; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+.studio-tools-card[open] > summary::after { content: "\2212"; }
+.st-title { font-family: "Cormorant Garamond", Palatino, Georgia, serif; font-size: 1.35rem; color: var(--platinum); }
+.st-sub { color: var(--titanium); font-size: 0.88rem; }
+.st-body { padding: 0 18px 18px; }
+.st-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--steel); scrollbar-width: thin; }
+.st-tabs [role="tab"] { flex: none; border: 1px solid var(--steel); background: var(--obsidian); color: var(--titanium); border-radius: 999px; padding: 0.5em 0.95em; font-size: 0.88rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.st-tabs [role="tab"][aria-selected="true"] { border-color: var(--gold); color: var(--platinum); background: #1b1a17; }
+.st-tabs [role="tab"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.st-due { background: var(--gold); color: var(--obsidian); border-radius: 999px; font-size: 0.72rem; font-weight: 600; padding: 0 0.5em; min-width: 1.4em; text-align: center; }
+.st-panel h3 { margin: 4px 0 6px; }
+.st-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.st-row input[type="search"] { flex: 1 1 180px; }
+.st-out { color: var(--titanium); font-size: 0.9rem; min-height: 1.2em; }
+.st-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.st-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; align-items: center; border: 1px solid var(--steel); border-radius: 10px; padding: 10px 12px; background: var(--obsidian); }
+.st-item.is-due { border-color: var(--gold); }
+.st-item strong { display: block; color: var(--platinum); }
+.st-item span { display: block; color: var(--titanium); font-size: 0.82rem; }
+.st-item .st-row { margin: 0; }
+.st-empty { color: var(--titanium); font-size: 0.9rem; list-style: none; }
+.st-check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.st-check input { accent-color: var(--gold); width: 18px; height: 18px; }
+#st-draft { width: 100%; box-sizing: border-box; }
+.top-actions #ai-slot { display: inline-flex; }
+.sheet-qr { display: inline-grid; gap: 2px; justify-items: center; margin-top: 8px; }
+.sheet-qr svg { width: 88px; height: 88px; display: block; }
+.sheet-qr .micro { color: var(--sheet-soft); }
+@media print {
+  .studio-tools, #ai-slot { display: none !important; }
+  .sheet-qr svg { width: 1in; height: 1in; }
+}
