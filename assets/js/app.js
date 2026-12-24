@@ -7,7 +7,7 @@
   var Q = window.Quire;
 
   /* ---------- Quire plans (Black Titanium Studios) ----------
-     Quire $32 and Quire Pro $49, each paid once.
+     Quire $29.99 and Quire Pro $49.03, each paid once.
      Paste each Gumroad product link between its quotes below.
      The *_CODE_HASH values are fingerprints of the unlock codes, not the codes. */
   var GUMROAD_QUIRE_LINK = 'https://titaniumstudio3.gumroad.com/l/xpcibz';
